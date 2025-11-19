@@ -9,11 +9,11 @@ import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 export class UsersController {
     constructor(private usersService: UsersService) { }
 
-    @Post()
+    @Post('/new')
     create(@Body() payload: CreateUserDto) {
         return this.usersService.create(payload);
     }
-    @Post()
+    @Post('/change-password')
     changePassword(@Body() payload: ChangePasswordDto) {
         return this.usersService.changePassword(payload.userId, payload.currentPassword, payload.newPassword)
     }
