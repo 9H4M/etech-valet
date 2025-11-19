@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/user.module';
 import { DatabaseModule } from './database/database.module';
 import { CompaniesModule } from './companies/companies.module';
+import { SitesModule } from './sites/sites.module';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { CompaniesModule } from './companies/companies.module';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_NAME'),
-        synchronize: false,
+        synchronize: true,
         autoLoadEntities: true,
         logging: true,
       }),
@@ -36,7 +37,8 @@ import { CompaniesModule } from './companies/companies.module';
     UsersModule,
     DatabaseModule,
     AuthModule,
-    CompaniesModule
+    CompaniesModule,
+    SitesModule,
   ],
 })
 export class AppModule { }

@@ -1,6 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToMany } from 'typeorm';
 import { Role } from '../enums/role.enum';
 import { BaseEntity } from 'src/common/base.entity';
+import { Site } from 'src/sites/entities/site.entity';
 
 @Entity('users')
 export class User extends BaseEntity {
@@ -30,6 +31,9 @@ export class User extends BaseEntity {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @ManyToMany(() => Site, site => site.users)
+    sites: Site[]
 
     toJSON() {
         const { password, ...userWithoutPassword } = this;
