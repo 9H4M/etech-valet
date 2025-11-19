@@ -2,9 +2,9 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
-import { AppDataSource } from './database/datasource';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/user.module';
+import { DatabaseModule } from './database/database.module';
 
 @Module({
   imports: [
@@ -32,8 +32,9 @@ import { UsersModule } from './users/user.module';
       inject: [ConfigService],
     }),
 
-    AuthModule,
     UsersModule,
+    DatabaseModule,
+    AuthModule,
   ],
 })
 export class AppModule { }
