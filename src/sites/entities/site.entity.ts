@@ -1,8 +1,9 @@
-import { Check, Column, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Check, Column, Entity, JoinTable, ManyToMany, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { ProfitShare } from "../enums/profit-share.enum";
 import { Company } from "src/companies/entities/company.entity";
 import { User } from "src/users/entities/user.entity";
 import { BaseEntity } from "src/common/base.entity";
+import { Gate } from "src/gate/entities/gate.entity";
 
 @Entity('sites')
 export class Site extends BaseEntity {
@@ -33,6 +34,9 @@ export class Site extends BaseEntity {
 
     @ManyToOne(() => Company, company => company.sites)
     company: Company;
+
+    @OneToMany(() => Gate, gate => gate.site)
+    gates: Gate[]
 
     @ManyToMany(() => User, user => user.sites)
     @JoinTable()

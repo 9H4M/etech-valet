@@ -7,6 +7,7 @@ import { UsersModule } from './users/user.module';
 import { DatabaseModule } from './database/database.module';
 import { CompaniesModule } from './companies/companies.module';
 import { SitesModule } from './sites/sites.module';
+import { GateModule } from './gate/gate.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { SitesModule } from './sites/sites.module';
     AuthModule,
     CompaniesModule,
     SitesModule,
+    GateModule,
   ],
 })
 export class AppModule { }

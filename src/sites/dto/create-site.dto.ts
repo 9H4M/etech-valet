@@ -9,9 +9,6 @@ import {
 import { ProfitShare } from '../enums/profit-share.enum';
 
 export class CreateSiteDto {
-    @IsInt()
-    id: number;
-
     @IsString()
     name: string;
 
