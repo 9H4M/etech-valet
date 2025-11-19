@@ -1,4 +1,5 @@
-import { IsEmail, IsPhoneNumber, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsEnum, IsPhoneNumber, IsString, MinLength } from 'class-validator';
+import { Role } from '../enums/role.enum';
 
 export class CreateUserDto {
     @IsString()
@@ -14,4 +15,7 @@ export class CreateUserDto {
     @IsString()
     @MinLength(8)
     password: string;
+
+    @IsEnum(Role)
+    role: Role
 }
