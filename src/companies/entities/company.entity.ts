@@ -1,8 +1,10 @@
+import { BaseEntity } from "src/common/base.entity";
 import { IEntity } from "src/common/interfaces/entity.interface";
-import { BaseEntity, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Site } from "src/sites/entities/site.entity";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('companies')
-export class Company implements IEntity {
+export class Company extends BaseEntity {
     @PrimaryGeneratedColumn()
     id: number
 
