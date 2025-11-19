@@ -1,18 +1,19 @@
-import { Controller, Post, Body, UseGuards, Req } from '@nestjs/common';
+import { Controller, Post, Body, UseGuards, Req, UseInterceptors } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guards/local-auth.guard';
+import { LoginDto } from './dto/login.dto';
+import { UsersService } from 'src/users/user.service';
+import { AuthTokenInterceptor } from './interceptors/auth-token.interceptor';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService) { }
+  constructor(private authService: AuthService, private userService: UsersService) { }
 
-  @UseGuards(LocalAuthGuard)
   @Post('login')
-  async login(@Req() req) {
-    const user = req.user;
-    const access = await this.authService.login(user);
-    const refresh = await this.authService.createRefreshToken(user.id);
-    return { ...access, refresh_token: refresh.refreshToken, refresh_expires_at: refresh.expiresAt };
+  @UseGuards(LocalAuthGuard)
+  @UseInterceptors(AuthTokenInterceptor)
+  async login(@Body() dto: LoginDto) {
+    return await this.authService.login(dto);
   }
 
   @Post('refresh')

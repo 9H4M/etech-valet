@@ -6,6 +6,7 @@ import { RefreshToken } from './entities/refresh-token.entity';
 import * as bcrypt from 'bcrypt';
 import { ConfigService } from '@nestjs/config';
 import { UsersService } from 'src/users/user.service';
+import { User } from 'src/users/entities/user.entity';
 
 @Injectable()
 export class AuthService {
@@ -30,9 +31,24 @@ export class AuthService {
     return null;
   }
 
-  async login(user: any) {
-    const payload = { sub: user.id, email: user.email, roles: user.roles?.map(r => r.name) || [] };
-    return { access_token: this.jwtService.sign(payload) };
+  async login(user: Partial<User>) {
+    user = await this.validateUser(user.email, user.password);
+    if (!user) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
+    const payload = {
+      sub: user.id,
+      email: user.email,
+      roles: user.role
+    };
+    const accessToken = this.jwtService.sign(payload)
+
+    const refreshToken = await this.createRefreshToken(user.id);
+    return {
+      access_token: accessToken,
+      refresh_token: refreshToken.refreshToken,
+      refresh_expires_at: refreshToken.expiresAt
+    };
   }
 
 
@@ -70,7 +86,7 @@ export class AuthService {
       await this.refreshRepo.save(t);
       // issue new
       const { refreshToken } = await this.createRefreshToken(t.user.id);
-      const payload = { sub: t.user.id, email: t.user.email, roles: t.user.roles?.map(r => r.name) || [] };
+      const payload = { sub: t.user.id, email: t.user.email, roles: t.user.role };
       const access = this.jwtService.sign(payload);
       return { access_token: access, refresh_token: refreshToken };
     }
