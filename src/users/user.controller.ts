@@ -1,13 +1,17 @@
-import { Controller, Post, Body, UseGuards } from '@nestjs/common';
+import { Controller, Post, Body, UseGuards, Get } from '@nestjs/common';
 import { CreateUserDto } from './dtos/create-user.dto';
 import { UsersService } from './user.service';
 import { ChangePasswordDto } from './dtos/change-password.dto';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
+import { BaseController } from 'src/common/base.controller';
+import { User } from './entities/user.entity';
 
 @Controller('users')
 @UseGuards(JwtAuthGuard)
-export class UsersController {
-    constructor(private usersService: UsersService) { }
+export class UsersController extends BaseController<User> {
+    constructor(private usersService: UsersService) {
+        super(usersService)
+    }
 
     @Post('/new')
     create(@Body() payload: CreateUserDto) {

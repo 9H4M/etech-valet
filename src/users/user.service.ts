@@ -3,18 +3,23 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity';
 import * as bcrypt from 'bcrypt';
+import { BaseService } from 'src/common/base.service';
 
 @Injectable()
-export class UsersService {
-    constructor(@InjectRepository(User) private usersRepo: Repository<User>) { }
+export class UsersService extends BaseService<User> {
+    constructor(
+        @InjectRepository(User)
+        private readonly usersRepo: Repository<User>
+    ) {
+        super(usersRepo);
+    }
 
     async create(dto: Partial<User>) {
         const exists = await this.usersRepo.findOne({ where: { email: dto.email } });
         if (exists) throw new BadRequestException('Email already registered');
         const salt = await bcrypt.genSalt(10);
         dto.password = await bcrypt.hash(dto.password!, salt);
-        const u = this.usersRepo.create(dto);
-        return this.usersRepo.save(u);
+        return super.create(dto)
     }
 
     async findByEmail(email: string) {
