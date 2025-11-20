@@ -6,9 +6,9 @@ import {
 } from 'typeorm';
 // Importing QueryDeepPartialEntity from the specific path as provided in your input
 import { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
-import { IEntity } from './interfaces/entity.interface';
+import { BaseEntity } from './base.entity';
 
-export abstract class BaseService<T extends IEntity> {
+export abstract class BaseService<T extends BaseEntity> {
     constructor(protected readonly repository: Repository<T>) { }
 
     async create(payload: DeepPartial<T>): Promise<T> {
