@@ -4,6 +4,7 @@ import { Company } from "src/companies/entities/company.entity";
 import { User } from "src/users/entities/user.entity";
 import { BaseEntity } from "src/common/base.entity";
 import { Gate } from "src/gate/entities/gate.entity";
+import { Pricing } from "src/pricings/entities/pricing.entity";
 
 @Entity('sites')
 export class Site extends BaseEntity {
@@ -41,6 +42,9 @@ export class Site extends BaseEntity {
     @ManyToMany(() => User, user => user.sites)
     @JoinTable()
     users: User[]
+
+    @OneToMany(() => Pricing, pricing => pricing.site)
+    pricings: Pricing[]
 
 }
 
