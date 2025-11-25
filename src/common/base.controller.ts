@@ -1,11 +1,13 @@
-import { Delete, Get, NotFoundException, Param, Query, ValidationPipe } from "@nestjs/common";
+import { Delete, Get, NotFoundException, Param, Query, UseGuards, ValidationPipe } from "@nestjs/common";
 import { BaseService } from "./base.service";
 import { PaginationDto } from "./dtos/pagination.dto";
 import { FindOptionsWhere } from "typeorm";
 import { ApiBearerAuth } from "@nestjs/swagger";
 import { BaseEntity } from "./base.entity";
+import { JwtAuthGuard } from "src/auth/guards/jwt-auth.guard";
 
 @ApiBearerAuth("JWT-auth")
+@UseGuards(JwtAuthGuard)
 export abstract class BaseController<T extends BaseEntity> {
     protected constructor(private readonly service: BaseService<T>) { }
 
