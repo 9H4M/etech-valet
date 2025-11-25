@@ -39,7 +39,7 @@ export class AuthService {
     const payload = {
       sub: user.id,
       email: user.email,
-      roles: user.role
+      role: user.role
     };
     const accessToken = this.jwtService.sign(payload)
 
@@ -86,7 +86,7 @@ export class AuthService {
       await this.refreshRepo.save(t);
       // issue new
       const { refreshToken } = await this.createRefreshToken(t.user.id);
-      const payload = { sub: t.user.id, email: t.user.email, roles: t.user.role };
+      const payload = { sub: t.user.id, email: t.user.email, role: t.user.role };
       const access = this.jwtService.sign(payload);
       return { access_token: access, refresh_token: refreshToken };
     }

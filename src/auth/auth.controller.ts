@@ -2,13 +2,12 @@ import { Controller, Post, Body, UseGuards, UseInterceptors } from '@nestjs/comm
 import { AuthService } from './auth.service';
 import { LocalAuthGuard } from './guards/local-auth.guard';
 import { LoginDto } from './dto/login.dto';
-import { UsersService } from 'src/users/user.service';
 import { AuthTokenInterceptor } from './interceptors/auth-token.interceptor';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private authService: AuthService, private userService: UsersService) { }
+  constructor(private authService: AuthService) { }
 
   @Post('login')
   @UseGuards(LocalAuthGuard)
