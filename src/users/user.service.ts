@@ -23,11 +23,11 @@ export class UsersService extends BaseService<User> {
     }
 
     async findByEmail(email: string) {
-        return this.usersRepo.findOne({ where: { email }, relations: ['roles'] });
+        return this.usersRepo.findOne({ where: { email } });
     }
 
     async findById(id: number) {
-        const u = await this.usersRepo.findOne({ where: { id }, relations: ['roles'] });
+        const u = await this.usersRepo.findOne({ where: { id } });
         if (!u) throw new NotFoundException('User not found');
         return u;
     }

@@ -9,6 +9,9 @@ import { CompaniesModule } from './companies/companies.module';
 import { SitesModule } from './sites/sites.module';
 import { GateModule } from './gate/gate.module';
 import { PricingsModule } from './pricings/pricings.module';
+import { ValetModule } from './valet/valet.module';
+import { ServicesModule } from './services/services.module';
+import { SiteServiceModule } from './site-service/site-service.module';
 
 @Module({
   imports: [
@@ -43,6 +46,9 @@ import { PricingsModule } from './pricings/pricings.module';
     SitesModule,
     GateModule,
     PricingsModule,
+    ValetModule,
+    ServicesModule,
+    SiteServiceModule,
   ],
 })
 export class AppModule { }
