@@ -5,6 +5,7 @@ import { User } from "src/users/entities/user.entity";
 import { BaseEntity } from "src/common/base.entity";
 import { Gate } from "src/gate/entities/gate.entity";
 import { Pricing } from "src/pricings/entities/pricing.entity";
+import { SiteService } from "src/site-service/entities/site-service.entity";
 
 @Entity('sites')
 export class Site extends BaseEntity {
@@ -22,6 +23,9 @@ export class Site extends BaseEntity {
 
     @Column({ nullable: true })
     fixedValue?: number;
+
+    @OneToMany(() => SiteService, siteService => siteService.site)
+    services: SiteService[];
 
     @Column({ nullable: true })
     @Check(`"percentage" <= 100`)
