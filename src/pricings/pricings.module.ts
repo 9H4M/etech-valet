@@ -9,5 +9,6 @@ import { WeekDayPricing } from './entities/weekday-pricing.entity';
   imports: [TypeOrmModule.forFeature([Pricing, WeekDayPricing])],
   controllers: [PricingsController],
   providers: [PricingsService],
+  exports: [PricingsService]
 })
 export class PricingsModule { }

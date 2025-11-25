@@ -5,7 +5,6 @@ import { DeepPartial, In, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CustomerType } from './enums/customer-type.enum';
 import { WeekDay } from './enums/week-day.enum';
-import { PricingType } from './enums/pricing.enum';
 import { PricingRule } from './types/pricing-rule.type';
 
 @Injectable()
@@ -121,6 +120,8 @@ export class PricingsService extends BaseService<Pricing> {
       if (!rule.freeMinutes && pricing.freeMinutes) {
         rule.freeMinutes = pricing.freeMinutes
       }
+      if (rule.valetPricingType && rule.parkingPricingType)
+        break;
     }
     return rule
   }
