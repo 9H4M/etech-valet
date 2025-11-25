@@ -1,5 +1,4 @@
 import { BaseEntity } from "src/common/base.entity";
-import { IEntity } from "src/common/interfaces/entity.interface";
 import { Site } from "src/sites/entities/site.entity";
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
@@ -22,4 +21,7 @@ export class Company extends BaseEntity {
 
     @Column()
     commercialRegistration: string;
+
+    @OneToMany(() => Site, site => site.company)
+    sites: Site[]
 }
