@@ -14,7 +14,7 @@ export class Gate extends BaseEntity {
     @Column()
     siteId: number
 
-    @Column()
+    @Column({ default: true })
     isActive: boolean
 
     @ManyToOne(() => Site, site => site.gates)
